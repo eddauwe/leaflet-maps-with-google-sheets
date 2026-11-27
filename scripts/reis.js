@@ -1149,6 +1149,41 @@ fill_bound: true
    
   
   }
+	
+  const API_KEY = '8c69ef862f6959e49ecd8f01b6d78eb8';
+  const popup = L.popup();
+  map.on("click", async (e) => {
+  const { lat, lng } = e.latlng;
+
+  popup
+    .setLatLng(e.latlng)
+    .setContent(`Fetching weather (${lat.toFixed(3)}, ${lng.toFixed(3)})...`)
+    .openOn(map);
+
+  try {
+    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&units=metric&appid=${API_KEY}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const data = await res.json();
+    const condition = data.weather?.[0]?.description ?? "N/A";
+    const temp = data.main?.temp ?? "N/A";
+    const humidity = data.main?.humidity ?? "N/A";
+    const wind = data.wind?.speed ?? "N/A";
+
+    popup.setContent(`
+      <strong>${data.name || "Selected location"}</strong><br>
+      <small>${lat.toFixed(3)}, ${lng.toFixed(3)}</small><br>
+      Conditions: ${condition}<br>
+      Temp: ${temp} °C<br>
+      Humidity: ${humidity}%<br>
+      Wind: ${wind} m/s
+    `);
+  } catch (err) {
+    popup.setContent(`Could not load weather data (${err.message}).`);
+  }
+  });
+
 
 	 
 
