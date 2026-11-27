@@ -1167,7 +1167,7 @@ fill_bound: true
 
     const data = await res.json();
     const condition = data.weather?.[0]?.description ?? "N/A";
-    const temp = data.main?.temp ?? "N/A";
+    const temp = typeof data.main?.temp === "number" ? data.main.temp.toFixed(1) : "N/A";
     const humidity = data.main?.humidity ?? "N/A";
     const wind = data.wind?.speed ?? "N/A";
 
