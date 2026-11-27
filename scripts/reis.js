@@ -1169,7 +1169,7 @@ fill_bound: true
     const condition = data.weather?.[0]?.description ?? "N/A";
     const temp = typeof data.main?.temp === "number" ? data.main.temp.toFixed(1) : "N/A";
     const humidity = data.main?.humidity ?? "N/A";
-    const wind = data.wind?.speed ?? "N/A";
+    const wind = typeof data.wind?.speed === "number" ? data.wind.speed.toFixed(1) : "N/A";
 
     popup.setContent(`
       <strong>${data.name || "Selected location"}</strong><br>
