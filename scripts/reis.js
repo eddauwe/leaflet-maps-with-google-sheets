@@ -1151,10 +1151,10 @@ fill_bound: true
   }
 	
   const popup = L.popup();
-  map.on("click", async (e) => {
-  const { lat, lng } = e.latlng;
   //OpenWeatherMap API key
   const API_KEY = '8c69ef862f6959e49ecd8f01b6d78eb8';
+  map.on("click", async (e) => {
+  const { lat, lng } = e.latlng;
   popup
     .setLatLng(e.latlng)
     .setContent(`Fetching weather (${lat.toFixed(3)}, ${lng.toFixed(3)})...`)
