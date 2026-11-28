@@ -689,6 +689,10 @@ $(window).on('load', function() {
 	   
 
     document.title = getSetting('_mapTitle');
+
+	//OpenWeatherMap API key
+	const API_KEY = '8c69ef862f6959e49ecd8f01b6d78eb8';
+	  
     addBaseMap();
 
     // Add point markers to the map
@@ -1066,7 +1070,6 @@ var Thunderforest_OpenCycleMap = L.tileLayer('https://tile.thunderforest.com/cyc
 });
 
 // Weather layers
-const API_KEY = '8c69ef862f6959e49ecd8f01b6d78eb8';
 var weatherLayers = {
 precipitation:
 L.tileLayer(`https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.
@@ -1150,7 +1153,6 @@ fill_bound: true
   
   }
 	
-  const API_KEY = '8c69ef862f6959e49ecd8f01b6d78eb8';
   const popup = L.popup();
   map.on("click", async (e) => {
   const { lat, lng } = e.latlng;
